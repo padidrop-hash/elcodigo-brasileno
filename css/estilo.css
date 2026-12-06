@@ -223,6 +223,9 @@ a { color: inherit; }
 /* 4. Câmera lenta */
 .lenta { display: grid; gap: 26px; }
 .lenta__boton { position: absolute; left: 16px; bottom: 16px; }
+.lenta__cta { grid-column: 1 / -1; text-align: center; }
+.lenta__cta p { margin: 0 0 14px; color: var(--crema-suave); font-size: 1.05rem; }
+.lenta__cta strong { color: var(--crema); }
 
 /* 5. O que recebe */
 .niveles { background: var(--fondo-2); }
