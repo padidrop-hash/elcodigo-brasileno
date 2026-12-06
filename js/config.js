@@ -3,7 +3,7 @@
 export const CONFIG = {
   // Teste de venda: só o plano básico. O de 27 € volta quando o plano completo existir.
   checkout: {
-    basico: "https://pay.hotmart.com/F108816970R",
+    basico: "https://pay.hotmart.com/F108816970R?checkoutMode=10", // página personalizada (order bump Físico de partido)
   },
   precios: { basico: 19.97 },
   pixelId: "966572166389489",
