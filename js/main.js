@@ -1,0 +1,116 @@
+// Liga a página: preços, checkout com UTMs, cookies + pixel, vídeos e interações.
+import { CONFIG } from "./config.js";
+import { urlCheckout, formatearPrecio } from "./checkout.js";
+import { crearEstadoConsentimiento } from "./consentimiento.js";
+import { crearPixel, inyectarScriptFbq } from "./pixel.js";
+import { REGATES } from "./regates.js";
+import { buscarSituacion, vistaPasos } from "./situaciones.js";
+import { reproducirSeguro, observarVideos, cambiarVideo } from "./video.js";
+import { iniciarAnimaciones } from "./animaciones.js";
+
+const $ = (sel, raiz = document) => raiz.querySelector(sel);
+const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
+
+function obtenerStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null; // Safari privado / cookies bloqueadas
+  }
+}
+const consentimiento = crearEstadoConsentimiento(obtenerStorage());
+
+// Preços
+for (const el of $$("[data-precio]")) {
+  const plan = el.dataset.precio;
+  if (plan in CONFIG.precios) el.textContent = formatearPrecio(CONFIG.precios[plan]);
+}
+
+// Pixel (só existe depois de "aceptado")
+let pixel = { activo: false, track() {} };
+function activarPixel() {
+  pixel = crearPixel({
+    id: CONFIG.pixelId,
+    consentimiento: consentimiento.valor,
+    inyectarScript: (id) => inyectarScriptFbq(id),
+  });
+  pixel.track("PageView");
+  pixel.track("ViewContent", { content_name: "El Codigo Brasileno", currency: "EUR", value: CONFIG.precios.basico });
+}
+activarPixel();
+
+// Botões de compra
+for (const a of $$("[data-checkout]")) {
+  const plan = a.dataset.plan;
+  const destino = urlCheckout(CONFIG.checkout[plan] ?? "", location.search);
+  a.href = destino;
+  a.addEventListener("click", () => {
+    if (destino.startsWith("#")) return; // checkout ainda pendente: fica na oferta
+    pixel.track("InitiateCheckout", { value: CONFIG.precios[plan], currency: "EUR", content_name: plan });
+  });
+}
+
+// Banner de cookies
+const banner = $("#cookies");
+if (consentimiento.valor === null) banner.hidden = false;
+for (const b of $$("[data-cookies]", banner)) {
+  b.addEventListener("click", () => {
+    const valor = b.dataset.cookies;
+    const estabaActivo = pixel.activo;
+    consentimiento.elegir(valor); // vale nesta visita mesmo se não gravar
+    banner.hidden = true;
+    if (valor === "aceptado" && !estabaActivo) activarPixel();
+    if (valor === "rechazado" && estabaActivo) location.reload(); // descarrega o pixel
+  });
+}
+for (const b of $$("[data-abrir-cookies]")) b.addEventListener("click", () => { banner.hidden = false; });
+
+// Vídeos: carga lazy, autoplay com plano B
+observarVideos(document, (cb) => new IntersectionObserver(cb, { rootMargin: "200px 0px" }), {
+  esMovil: matchMedia("(max-width: 759px)").matches,
+});
+for (const b of $$(".video__play")) {
+  b.addEventListener("click", () => {
+    const caja = b.closest(".video");
+    const video = $("video", caja);
+    if (!video.src && video.dataset.src) {
+      video.src = video.dataset.src;
+      video.load();
+    }
+    reproducirSeguro(video, caja);
+  });
+}
+
+// Interação 1: situações
+const videoSituacion = $("#video-situacion");
+const nombreSituacion = $("#nombre-situacion");
+const pasosSituacion = $("#pasos-situacion");
+const chips = $$("[data-situacion]");
+
+export function mostrarSituacion(id) {
+  const s = buscarSituacion(id);
+  if (!s) return;
+  for (const c of chips) c.setAttribute("aria-pressed", String(c.dataset.situacion === id));
+  nombreSituacion.textContent = REGATES.find((r) => r.id === s.regateId)?.nombre ?? "";
+  const vista = vistaPasos(s);
+  const items = vista.pasos.map((p) => Object.assign(document.createElement("li"), { textContent: p }));
+  if (vista.bloqueado) items.push(Object.assign(document.createElement("li"), { className: "pasos__bloqueado", textContent: vista.bloqueado }));
+  pasosSituacion.replaceChildren(...items);
+  cambiarVideo(videoSituacion, `media/regates/${s.regateId}`);
+}
+for (const c of chips) {
+  c.addEventListener("click", () => {
+    const cambiar = () => mostrarSituacion(c.dataset.situacion);
+    if (window.rcTransicion) window.rcTransicion($(".escenario"), cambiar);
+    else cambiar();
+  });
+}
+
+// Interação 2: a aula grátis usa os controles nativos do vídeo (tem narração), sem JS.
+
+// Animação (opcional: se falhar, a página segue funcionando)
+try {
+  iniciarAnimaciones(window.gsap, window.ScrollTrigger, document);
+} catch (e) {
+  console.warn("animaciones:", e);
+}

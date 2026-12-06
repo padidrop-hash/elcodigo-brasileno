@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <!-- Grão do piso de resina da quadra. Desenhado à mão para o Rompecinturas (sem fonte externa). -->
+  <filter id="g" x="0" y="0">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.2"/>
+  </filter>
+  <filter id="m" x="0" y="0">
+    <feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="3" seed="7" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 .05  0 0 0 .22 -.08"/>
+  </filter>
+  <rect width="480" height="480" filter="url(#m)"/>
+  <rect width="480" height="480" filter="url(#g)" opacity=".5"/>
+</svg>
