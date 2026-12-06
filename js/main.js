@@ -3,6 +3,7 @@ import { CONFIG } from "./config.js";
 import { urlCheckout, formatearPrecio } from "./checkout.js";
 import { crearEstadoConsentimiento } from "./consentimiento.js";
 import { crearPixel, inyectarScriptFbq } from "./pixel.js";
+import { idsMeta, crearEnviador } from "./servidor.js";
 import { REGATES } from "./regates.js";
 import { buscarSituacion, vistaPasos } from "./situaciones.js";
 import { reproducirSeguro, observarVideos, cambiarVideo } from "./video.js";
@@ -28,11 +29,30 @@ for (const el of $$("[data-precio]")) {
 
 // Pixel (só existe depois de "aceptado")
 let pixel = { activo: false, track() {} };
+let ids = { fbp: null, fbc: null };
+function prepararIdsMeta() {
+  ids = idsMeta({
+    cookie: document.cookie,
+    busqueda: location.search,
+    ahora: Date.now(),
+    aleatorio: () => Math.floor(Math.random() * 2147483647),
+  });
+  const dominio = location.hostname.endsWith("vbuenos.com") ? "; domain=vbuenos.com" : "";
+  for (const [nombre, valor] of ids.gravar) {
+    document.cookie = `${nombre}=${valor}; max-age=7776000; path=/; SameSite=Lax; Secure${dominio}`;
+  }
+}
 function activarPixel() {
+  if (consentimiento.valor === "aceptado") prepararIdsMeta(); // cookies da Meta só com "aceptado"
   pixel = crearPixel({
     id: CONFIG.pixelId,
     consentimiento: consentimiento.valor,
     inyectarScript: (id) => inyectarScriptFbq(id),
+    enviarServidor: crearEnviador({
+      endpoint: CONFIG.eventos,
+      fetch: (...a) => fetch(...a),
+      contexto: () => ({ event_source_url: location.href, fbp: ids.fbp, fbc: ids.fbc }),
+    }),
   });
   pixel.track("PageView");
   pixel.track("ViewContent", { content_name: "El Codigo Brasileno", currency: "EUR", value: CONFIG.precios.basico });

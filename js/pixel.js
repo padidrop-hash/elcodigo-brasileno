@@ -1,5 +1,5 @@
 // O pixel do Meta só existe com consentimento "aceptado" e um id real.
-export function crearPixel({ id, consentimiento, inyectarScript }) {
+export function crearPixel({ id, consentimiento, inyectarScript, nuevoId = idAleatorio, enviarServidor = null }) {
   const valido = typeof id === "string" && id !== "" && !id.startsWith("{{PENDIENTE");
   if (consentimiento !== "aceptado" || !valido || typeof inyectarScript !== "function") {
     return { activo: false, track() {} };
@@ -7,11 +7,25 @@ export function crearPixel({ id, consentimiento, inyectarScript }) {
   const fbq = inyectarScript(id);
   return {
     activo: true,
-    track(evento, datos) {
-      if (datos === undefined) fbq("track", evento);
-      else fbq("track", evento, datos);
+    // O mesmo eventID vai ao pixel e ao servidor: a Meta junta os dois e conta uma vez só.
+    track(evento, datos = {}) {
+      const eventID = nuevoId();
+      fbq("track", evento, datos, { eventID });
+      if (typeof enviarServidor === "function") {
+        try {
+          enviarServidor({ event_name: evento, event_id: eventID, custom_data: datos });
+        } catch {
+          // servidor fora do ar não pode atrapalhar a página
+        }
+      }
     },
   };
+}
+
+function idAleatorio() {
+  const c = globalThis.crypto;
+  if (c && typeof c.randomUUID === "function") return c.randomUUID().replace(/-/g, "");
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
 }
 
 // Snippet padrão do Meta, só chamado por crearPixel depois do consentimento.

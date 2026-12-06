@@ -7,5 +7,7 @@ export const CONFIG = {
   },
   precios: { basico: 19.97 },
   pixelId: "966572166389489",
+  // Servidor de eventos na VPS (API de Conversões). Vazio = só o pixel do navegador.
+  eventos: "https://eventos.vbuenos.com/e",
   dominio: "elcodigo.vbuenos.com",
 };
