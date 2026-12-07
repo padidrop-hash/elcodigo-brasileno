@@ -7,7 +7,6 @@ export const SITUACIONES = [
     id: "parado-de-frente",
     etiqueta: "Parado de frente",
     regateId: "bicicleta-y-salida",
-    gratis: true, // aula grátis: passo a passo completo na página
     pasos: [
       "Conduce de cara, con el balón cerca del pie.",
       "Pasa la pierna derecha por encima del balón, de dentro hacia fuera.",
@@ -52,6 +51,7 @@ export const SITUACIONES = [
     id: "abre-las-piernas",
     etiqueta: "Abre las piernas",
     regateId: "el-cano",
+    gratis: true, // aula grátis: passo a passo completo na página
     pasos: [
       "Conduce y pisa el balón con la suela de la izquierda. Así lo frenas y miras sus piernas.",
       "Con la derecha, empújalo hacia el hueco entre sus piernas.",

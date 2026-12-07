@@ -151,13 +151,13 @@
   <section class="seccion lenta" id="camara-lenta">
     <div class="lenta__texto">
       <p class="antetitulo">No te lo creas: júzgalo tú</p>
-      <h2>Una lección entera, gratis. <span class="naranja">Bicicleta y salida, paso a paso.</span></h2>
-      <p class="intro">En vez de pedirte que nos creas, te damos una lección completa. Dale al play y sube el sonido: velocidad real, cámara lenta, los 4 pasos y tu ejercicio. Fíjate en el paso 3: ahí está el peso. Pruébala hoy con un balón. Así son las 20.</p>
+      <h2>Una lección entera, gratis. <span class="naranja">El caño, paso a paso.</span></h2>
+      <p class="intro">En vez de pedirte que nos creas, te damos una lección completa. Dale al play y sube el sonido: velocidad real, cámara lenta, los 4 pasos y tu ejercicio. Fíjate en el paso 1: frenas y miras sus piernas antes de empujar. Pruébala hoy con un balón. Así son las 20.</p>
     </div>
     <div class="video lenta__video lenta__video--leccion">
       <video id="video-leccion" controls playsinline preload="none"
-             poster="media/leccion/bicicleta-y-salida.jpg" src="media/leccion/bicicleta-y-salida.mp4"
-             aria-label="Lección completa de Bicicleta y salida, con narración: velocidad real, cámara lenta, 4 pasos y ejercicio"></video>
+             poster="media/leccion/el-cano.jpg" src="media/leccion/el-cano.mp4"
+             aria-label="Lección completa de El caño, con narración: velocidad real, cámara lenta, 4 pasos y ejercicio"></video>
     </div>
     <div class="lenta__cta">
       <p>¿Te ha servido? <strong>Las otras 19 están dentro.</strong></p>
@@ -171,26 +171,26 @@
     <h2>¿Cómo te marca <span class="naranja">el defensor?</span></h2>
     <p class="intro">Toca tu situación y mira el regate que la rompe: a velocidad real y, después, a cámara lenta.</p>
     <div class="selector" role="group" aria-label="Situaciones de juego">
-      <button type="button" class="chip" data-situacion="parado-de-frente" aria-pressed="true">Parado de frente</button>
+      <button type="button" class="chip" data-situacion="parado-de-frente" aria-pressed="false">Parado de frente</button>
       <button type="button" class="chip" data-situacion="se-lanza-a-bloquear" aria-pressed="false">Se lanza a bloquear</button>
       <button type="button" class="chip" data-situacion="pegado-por-detras" aria-pressed="false">Pegado por detrás</button>
       <button type="button" class="chip" data-situacion="en-la-banda" aria-pressed="false">En la banda</button>
-      <button type="button" class="chip" data-situacion="abre-las-piernas" aria-pressed="false">Abre las piernas</button>
+      <button type="button" class="chip" data-situacion="abre-las-piernas" aria-pressed="true">Abre las piernas</button>
     </div>
     <div class="escenario">
       <div class="video escenario__video" data-video>
         <video id="video-situacion" muted loop playsinline preload="none"
-               poster="media/regates/bicicleta-y-salida.jpg" data-src="media/regates/bicicleta-y-salida.mp4" data-autoplay
+               poster="media/regates/el-cano.jpg" data-src="media/regates/el-cano.mp4" data-autoplay
                aria-label="Regate recomendado para la situación elegida"></video>
         <button class="video__play" type="button" aria-label="Reproducir vídeo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
       </div>
       <div class="escenario__info" aria-live="polite">
-        <p class="escenario__nombre" id="nombre-situacion">Bicicleta y salida</p>
+        <p class="escenario__nombre" id="nombre-situacion">El caño</p>
         <ol class="pasos" id="pasos-situacion">
-          <li>Conduce de cara, con el balón cerca del pie.</li>
-          <li>Pasa la pierna derecha por encima del balón, de dentro hacia fuera.</li>
-          <li>La pierna vuelve y se apoya al otro lado del balón. Piernas abiertas, balón en medio.</li>
-          <li>Sal hacia tu izquierda con el balón.</li>
+          <li>Conduce y pisa el balón con la suela de la izquierda. Así lo frenas y miras sus piernas.</li>
+          <li>Con la derecha, empújalo hacia el hueco entre sus piernas.</li>
+          <li>El balón pasa entre sus piernas.</li>
+          <li>Tú lo rodeas por el otro lado y vas a buscar el balón.</li>
         </ol>
       </div>
     </div>
@@ -260,14 +260,14 @@
           <video muted loop playsinline preload="none" poster="media/regates/bicicleta-y-salida.jpg" data-src="media/regates/bicicleta-y-salida.mp4" data-autoplay aria-label="Bicicleta y salida, vista previa"></video>
           <button class="video__play" type="button" aria-label="Reproducir vídeo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
         </div>
-        <p class="pieza__nivel pieza__nivel--gratis">Gratis · completa arriba</p><p class="pieza__nombre">Bicicleta y salida</p>
+        <p class="pieza__nivel">Nivel 2 · paso a paso dentro</p><p class="pieza__nombre">Bicicleta y salida</p>
       </li>
       <li class="pieza">
         <div class="video pieza__video" data-video>
           <video muted loop playsinline preload="none" poster="media/regates/el-cano.jpg" data-src="media/regates/el-cano.mp4" data-autoplay aria-label="El caño, vista previa"></video>
           <button class="video__play" type="button" aria-label="Reproducir vídeo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
         </div>
-        <p class="pieza__nivel">Nivel 2 · paso a paso dentro</p><p class="pieza__nombre">El caño</p>
+        <p class="pieza__nivel pieza__nivel--gratis">Gratis · completa arriba</p><p class="pieza__nombre">El caño</p>
       </li>
       <li class="pieza">
         <div class="video pieza__video" data-video>
@@ -437,7 +437,7 @@
     </details>
     <details>
       <summary>¿Los vídeos son de inteligencia artificial?</summary>
-      <p>Los jugadores de los vídeos, sí: están generados con inteligencia artificial para poder enseñar cada regate desde el mejor ángulo y a cámara lenta, sin escudos ni jugadores famosos. Lo que aprendes es la técnica: dónde va el peso, cuándo arrancar, el paso a paso y el ejercicio de cada regate. La lección de Bicicleta y salida, más arriba, es una lección completa para que lo compruebes antes de pagar.</p>
+      <p>Los jugadores de los vídeos, sí: están generados con inteligencia artificial para poder enseñar cada regate desde el mejor ángulo y a cámara lenta, sin escudos ni jugadores famosos. Lo que aprendes es la técnica: dónde va el peso, cuándo arrancar, el paso a paso y el ejercicio de cada regate. La lección de El caño, más arriba, es una lección completa para que lo compruebes antes de pagar.</p>
     </details>
     <details>
       <summary>¿Sirve para fútbol sala o fútbol 7?</summary>
