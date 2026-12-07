@@ -320,6 +320,20 @@ a { color: inherit; }
 .plan-card__precio { font: 900 4.6rem/1 var(--titulo); color: var(--lima); margin: 12px 0 4px; }
 .plan-card__iva { color: var(--crema-suave); font-size: .9rem; margin-bottom: 18px; }
 .pago { color: var(--crema-suave); font-size: .9rem; margin-top: 22px; }
+.planes--dos { gap: 34px; }
+.plan-card__extra { color: var(--crema-suave); font-size: .88rem; margin-top: 12px; text-align: center; }
+.plan-card__precio--sec { color: var(--crema); font-size: 3.6rem; }
+.plan-card .checks li.no { font-size: .95rem; }
+.bonos { list-style: none; padding: 0; margin: 34px auto 0; display: grid; gap: 12px; text-align: left; max-width: 860px; }
+.bono {
+  display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center;
+  background: var(--fondo-2); border: 1px solid var(--linea-suave); border-radius: 18px; padding: 12px 16px 12px 12px;
+}
+.bono__img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; }
+.bono h3 { font-size: 1.45rem; line-height: 1.05; margin: 2px 0 4px; }
+.bono p { margin: 0; color: var(--crema-suave); font-size: .93rem; line-height: 1.4; }
+.bono .bono__tipo { color: var(--lima); font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.bono .bono__precio { color: var(--crema); font-size: .85rem; margin-top: 6px; }
 
 /* 10. Para quem */
 .quien__grid { display: grid; gap: 14px; margin-top: 30px; }
@@ -379,6 +393,8 @@ a { color: inherit; }
   background: rgba(17, 38, 28, .96); border: 1px solid var(--fondo-3); border-radius: 18px; padding: 10px 10px 10px 16px;
   box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .9);
 }
+.fija { transition: opacity .25s, translate .25s; }
+.fija--oculta { opacity: 0; translate: 0 120%; pointer-events: none; }
 .fija p { margin: 0; display: grid; line-height: 1.25; }
 .fija strong { font: 900 1.3rem/1.1 var(--titulo); color: var(--lima); text-transform: uppercase; }
 .fija span { font-size: .82rem; color: var(--crema-suave); }
@@ -422,6 +438,7 @@ a { color: inherit; }
   .lenta { grid-template-columns: 1fr 1.1fr; align-items: center; }
   .lenta > * { margin: 0; }
   .tarjetas { grid-template-columns: repeat(3, 1fr); }
+  .tarjetas--dos { grid-template-columns: 1fr 1fr; max-width: 900px; margin-left: auto; margin-right: auto; }
   .formato { grid-template-columns: repeat(6, 1fr); }
   .linea { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 50px 0 0; }
   .linea::before { left: 0; right: 0; top: 13px; bottom: auto; border-left: 0; border-top: 3px dashed rgba(239, 234, 226, .3); }
@@ -433,6 +450,13 @@ a { color: inherit; }
   .padres__caja { grid-template-columns: 1.2fr .8fr; gap: 50px; padding: 56px 50px; align-items: center; }
   .planes { grid-template-columns: 1fr 1fr; max-width: 860px; }
   .planes--uno { grid-template-columns: 1fr; max-width: 440px; }
+  .planes--dos { gap: 22px; align-items: stretch; }
+  .planes--dos .plan-card { display: flex; flex-direction: column; }
+  .planes--dos .plan-card .boton { margin-top: auto; }
+  .bonos { grid-template-columns: 1fr 1fr; }
+  .bono:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .bono { grid-template-columns: 112px 1fr; }
+  .bono__img { width: 112px; height: 112px; }
   .quien__grid { grid-template-columns: 1fr 1fr; }
   .garantia { grid-template-columns: auto 1fr; gap: 50px; }
   .garantia__sello { width: 220px; height: 220px; }

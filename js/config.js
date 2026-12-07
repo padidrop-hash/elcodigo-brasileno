@@ -1,9 +1,9 @@
 // Dados do dono. Tudo que ainda não existe fica com o marcador PENDIENTE;
 // scripts/verificar.mjs --produccion bloqueia a publicação enquanto houver algum.
 export const CONFIG = {
-  // Teste de venda: só o plano básico. O de 27 € volta quando o plano completo existir.
+  // Oferta única (07/12/2026): 19,97 € com os 20 regates e os 4 bônus; o Físico de partido é order bump nesta página de checkout.
   checkout: {
-    basico: "https://pay.hotmart.com/F108816970R?checkoutMode=10", // página personalizada (order bump Físico de partido)
+    basico: "https://pay.hotmart.com/F108816970R?checkoutMode=10",
   },
   precios: { basico: 19.97 },
   pixelId: "966572166389489",

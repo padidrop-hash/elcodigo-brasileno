@@ -128,6 +128,13 @@ for (const c of chips) {
 
 // Interação 2: a aula grátis usa os controles nativos do vídeo (tem narração), sem JS.
 
+// Barra fixa: some enquanto a oferta está na tela (os botões dos planos já estão ali)
+const fija = $(".fija");
+const oferta = $("#oferta");
+if (fija && oferta && "IntersectionObserver" in window) {
+  new IntersectionObserver(([e]) => fija.classList.toggle("fija--oculta", e.isIntersecting)).observe(oferta);
+}
+
 // Animação (opcional: se falhar, a página segue funcionando)
 try {
   iniciarAnimaciones(window.gsap, window.ScrollTrigger, document);

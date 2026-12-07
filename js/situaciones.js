@@ -1,59 +1,62 @@
 import { REGATES } from "./regates.js";
 
 // Interação "¿Cómo te marca el defensor?": cada situação aponta para um regate.
+// Os passos são as falas das aulas (producto/aulas/<aula>/guion.json), conferidas quadro a quadro.
 export const SITUACIONES = [
   {
     id: "parado-de-frente",
     etiqueta: "Parado de frente",
-    regateId: "bicicleta",
-    gratis: true, // amostra grátis: passo a passo completo na página
+    regateId: "bicicleta-y-salida",
+    gratis: true, // aula grátis: passo a passo completo na página
     pasos: [
-      "Llega al defensor con el balón a un paso, sin frenar del todo.",
-      "Pasa el pie por encima del balón, de dentro hacia fuera.",
-      "Deja caer el peso hacia ese lado: el defensor lo sigue.",
-      "Sal con el exterior del otro pie, hacia el lado contrario.",
+      "Conduce de cara, con el balón cerca del pie.",
+      "Pasa la pierna derecha por encima del balón, de dentro hacia fuera.",
+      "La pierna vuelve y se apoya al otro lado del balón. Piernas abiertas, balón en medio.",
+      "Sal hacia tu izquierda con el balón.",
     ],
   },
   {
-    id: "viene-corriendo",
-    etiqueta: "Viene corriendo",
-    regateId: "amago-de-cuerpo",
+    id: "se-lanza-a-bloquear",
+    etiqueta: "Se lanza a bloquear",
+    regateId: "amago-y-recorte",
     pasos: [
-      "Espera a que el defensor se comprometa y acelere hacia ti.",
-      "Inclina hombros y cadera hacia un lado, sin tocar el balón.",
-      "Cuando cargue el peso, sal fuerte hacia el otro lado.",
+      "Arma como para centrar. Todo el peso en la pierna de apoyo, rodilla flexionada.",
+      "Él se tira a bloquear. Tu pie llega al lado del balón, pero no golpea.",
+      "Recorta con el interior y deja caer el peso sobre ese pie.",
+      "Empuja desde ese apoyo y sal con dos pasos cortos y rápidos.",
     ],
   },
   {
     id: "pegado-por-detras",
     etiqueta: "Pegado por detrás",
-    regateId: "ruleta",
+    regateId: "la-ruleta",
     pasos: [
-      "Pisa el balón con la suela del pie dominante.",
-      "Gira el cuerpo de espaldas al defensor, arrastrando el balón.",
-      "Termina el giro pisando con el otro pie.",
-      "Sal hacia el espacio que dejó el defensor.",
+      "Pisa el balón con la suela de la derecha.",
+      "Pasa el pie por encima y apóyalo al otro lado. Empiezas a girar.",
+      "Gira de espaldas, protegiendo el balón con el cuerpo.",
+      "Arrástralo con la suela de la izquierda y sal.",
     ],
   },
   {
     id: "en-la-banda",
     etiqueta: "En la banda",
-    regateId: "giro-de-cruyff",
+    regateId: "pisada-y-vuelta",
     pasos: [
-      "Amaga un centro o un pase largo con el pie de fuera.",
-      "En vez de golpear, toca el balón con el interior por detrás de la pierna de apoyo.",
-      "Gira el cuerpo y sal en sentido contrario, lejos del defensor.",
+      "Arma el disparo de verdad: brazos arriba y todo el peso en la pierna de apoyo.",
+      "En vez de golpear, pisa el balón con la suela y ruédalo hacia dentro.",
+      "Con el interior del otro pie, devuélvelo hacia fuera, por delante de la pierna de apoyo.",
+      "Sal detrás del balón por la banda.",
     ],
   },
   {
-    id: "dos-defensores",
-    etiqueta: "Entre dos defensores",
-    regateId: "croqueta",
+    id: "abre-las-piernas",
+    etiqueta: "Abre las piernas",
+    regateId: "el-cano",
     pasos: [
-      "Conduce hacia el hueco entre los dos defensores.",
-      "Toca el balón con el interior de un pie hacia el otro.",
-      "Recíbelo al instante con el interior del otro pie.",
-      "Acelera por el hueco antes de que se cierre.",
+      "Conduce y pisa el balón con la suela de la izquierda. Así lo frenas y miras sus piernas.",
+      "Con la derecha, empújalo hacia el hueco entre sus piernas.",
+      "El balón pasa entre sus piernas.",
+      "Tú lo rodeas por el otro lado y vas a buscar el balón.",
     ],
   },
 ];
