@@ -301,6 +301,9 @@ a { color: inherit; }
 .checks li::before { content: "✓"; position: absolute; left: 4px; top: 7px; color: var(--lima); font-weight: 600; }
 .checks li.no { color: rgba(239, 234, 226, .62); text-decoration: line-through; text-decoration-color: rgba(239, 234, 226, .35); }
 .checks li.no::before { content: "×"; color: rgba(239, 234, 226, .62); }
+.checks li.falta { color: rgba(239, 234, 226, .5); }
+.checks li.falta del { text-decoration-color: rgba(239, 234, 226, .45); }
+.checks li.falta::before { content: "×"; color: rgba(239, 234, 226, .5); }
 
 /* 9. Oferta */
 .oferta { text-align: center; background: radial-gradient(90% 50% at 50% 0%, rgba(42, 92, 58, .5), transparent 70%), var(--fondo); }
