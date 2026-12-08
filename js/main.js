@@ -55,7 +55,7 @@ function activarPixel() {
     }),
   });
   pixel.track("PageView");
-  pixel.track("ViewContent", { content_name: "El Codigo Brasileno", currency: "EUR", value: CONFIG.precios.basico });
+  pixel.track("ViewContent", { content_name: "El Codigo Brasileno", currency: "EUR", value: CONFIG.precios.completo });
 }
 activarPixel();
 

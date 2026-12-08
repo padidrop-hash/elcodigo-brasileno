@@ -17,8 +17,8 @@ export const REGATES = [
   { id: "pisada-y-cruce-por-delante", nombre: "Pisada y cruce por delante", nivel: 2, aula: "banda-3-amago-cruce" },
   { id: "la-ruleta", nombre: "La ruleta", nivel: 2, aula: "tec-6-ruleta" },
   { id: "bicicleta-y-salida", nombre: "Bicicleta y salida", nivel: 2, aula: "tec-2-bicicleta-salida" },
-  { id: "el-cruce-y-arranque", nombre: "El cruce y arranque", nivel: 2, aula: null },
-  { id: "el-latigo", nombre: "El látigo", nivel: 2, aula: null },
-  { id: "el-giro-relampago", nombre: "El giro relámpago", nivel: 2, aula: null },
-  { id: "limpia-y-dispara", nombre: "Limpia y dispara", nivel: 2, aula: null },
+  { id: "el-cruce-y-arranque", nombre: "El cruce y arranque", nivel: 2, aula: "n2-17-cruce-arranque" },
+  { id: "el-latigo", nombre: "El látigo", nivel: 2, aula: "n2-18-latigo" },
+  { id: "el-giro-relampago", nombre: "El giro relámpago", nivel: 2, aula: "n2-19-giro-relampago" },
+  { id: "limpia-y-dispara", nombre: "Limpia y dispara", nivel: 2, aula: "n2-20-limpia-dispara" },
 ];

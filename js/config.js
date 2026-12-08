@@ -1,11 +1,13 @@
 // Dados do dono. Tudo que ainda não existe fica com o marcador PENDIENTE;
 // scripts/verificar.mjs --produccion bloqueia a publicação enquanto houver algum.
 export const CONFIG = {
-  // Oferta única (07/12/2026): 19,97 € com os 20 regates e os 4 bônus; o Físico de partido é order bump nesta página de checkout.
+  // Duas ofertas (07/12/2026): completo 19,97 € (oferta base, 20 regates + 4 bônus) e básico 14,97 €
+  // (oferta irbda302, só os 20 regates; turma "Básico" sem o módulo Bonos). Físico de partido = order bump nas duas.
   checkout: {
-    basico: "https://pay.hotmart.com/F108816970R?checkoutMode=10",
+    completo: "https://pay.hotmart.com/F108816970R?checkoutMode=10",
+    basico: "https://pay.hotmart.com/F108816970R?off=irbda302&checkoutMode=10",
   },
-  precios: { basico: 19.97 },
+  precios: { completo: 19.97, basico: 14.97 },
   pixelId: "966572166389489",
   // Servidor de eventos na VPS (API de Conversões). Vazio = só o pixel do navegador.
   eventos: "https://eventos.vbuenos.com/e",
