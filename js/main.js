@@ -4,6 +4,7 @@ import { urlCheckout, formatearPrecio } from "./checkout.js";
 import { crearEstadoConsentimiento } from "./consentimiento.js";
 import { crearPixel, inyectarScriptFbq } from "./pixel.js";
 import { idsMeta, crearEnviador } from "./servidor.js";
+import { activarClarity, inyectarScriptClarity } from "./clarity.js";
 import { REGATES } from "./regates.js";
 import { buscarSituacion, vistaPasos } from "./situaciones.js";
 import { reproducirSeguro, observarVideos, cambiarVideo } from "./video.js";
@@ -57,7 +58,11 @@ function activarPixel() {
   pixel.track("PageView");
   pixel.track("ViewContent", { content_name: "El Codigo Brasileno", currency: "EUR", value: CONFIG.precios.completo });
 }
-activarPixel();
+function activarMedicion() {
+  activarPixel();
+  activarClarity({ id: CONFIG.clarityId, consentimiento: consentimiento.valor, inyectar: (id) => inyectarScriptClarity(id) });
+}
+activarMedicion();
 
 // Botões de compra
 for (const a of $$("[data-checkout]")) {
@@ -79,7 +84,7 @@ for (const b of $$("[data-cookies]", banner)) {
     const estabaActivo = pixel.activo;
     consentimiento.elegir(valor); // vale nesta visita mesmo se não gravar
     banner.hidden = true;
-    if (valor === "aceptado" && !estabaActivo) activarPixel();
+    if (valor === "aceptado" && !estabaActivo) activarMedicion();
     if (valor === "rechazado" && estabaActivo) location.reload(); // descarrega o pixel
   });
 }

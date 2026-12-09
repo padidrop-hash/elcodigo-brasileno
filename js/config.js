@@ -12,4 +12,6 @@ export const CONFIG = {
   // Servidor de eventos na VPS (API de Conversões). Vazio = só o pixel do navegador.
   eventos: "https://eventos.vbuenos.com/e",
   dominio: "elcodigo.vbuenos.com",
+  // Microsoft Clarity (funil, mapas de calor, gravações). Vazio = desligado. Só carrega com "aceptado".
+  clarityId: "zq3usv8u7y",
 };
