@@ -31,6 +31,20 @@ export function idsMeta({ cookie, busqueda, ahora, aleatorio }) {
   return { fbp, fbc, gravar };
 }
 
+// Identificador anônimo do visitante (64 hex aleatórios), o mesmo no pixel, no servidor e na compra.
+export function idVisitante({ cookie, gerar }) {
+  const atual = leerCookie(cookie, "rc_vid");
+  if (atual && /^[0-9a-f]{64}$/.test(atual)) return { vid: atual, gravar: null };
+  const vid = gerar();
+  return { vid, gravar: ["rc_vid", vid] };
+}
+
+export function gerarVid(c = globalThis.crypto) {
+  const b = new Uint8Array(32);
+  c.getRandomValues(b);
+  return [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
 // text/plain evita a requisição prévia (preflight) do navegador; keepalive deixa o clique no
 // botão de compra chegar mesmo com a troca de página para o checkout.
 export function crearEnviador({ endpoint, fetch, contexto }) {
@@ -40,6 +54,7 @@ export function crearEnviador({ endpoint, fetch, contexto }) {
     const corpo = { ...evento, event_source_url: ctx.event_source_url };
     if (ctx.fbp) corpo.fbp = ctx.fbp;
     if (ctx.fbc) corpo.fbc = ctx.fbc;
+    if (ctx.vid) corpo.vid = ctx.vid;
     Promise.resolve(
       fetch(endpoint, {
         method: "POST",

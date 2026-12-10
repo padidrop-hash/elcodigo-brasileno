@@ -27,6 +27,21 @@ export function urlCheckout(base, busquedaPagina) {
   return cambiado ? url.toString() : base;
 }
 
+// Marca a visita no link do checkout (sck=rc + 24 hex). A Hotmart devolve o sck no aviso de venda
+// e o nosso servidor liga a compra à visita. Só é chamada depois de "aceptado".
+export function conMarcaVisita(destino, vid) {
+  if (typeof vid !== "string" || !/^[0-9a-f]{64}$/.test(vid)) return destino;
+  let url;
+  try {
+    url = new URL(destino);
+  } catch {
+    return destino;
+  }
+  if (url.searchParams.get("sck")) return destino;
+  url.searchParams.set("sck", "rc" + vid.slice(0, 24));
+  return url.toString();
+}
+
 const FORMATO = new Intl.NumberFormat("es-ES", {
   style: "currency",
   currency: "EUR",

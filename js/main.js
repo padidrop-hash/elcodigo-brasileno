@@ -1,9 +1,9 @@
 // Liga a página: preços, checkout com UTMs, cookies + pixel, vídeos e interações.
 import { CONFIG } from "./config.js";
-import { urlCheckout, formatearPrecio } from "./checkout.js";
+import { urlCheckout, formatearPrecio, conMarcaVisita } from "./checkout.js";
 import { crearEstadoConsentimiento } from "./consentimiento.js";
 import { crearPixel, inyectarScriptFbq } from "./pixel.js";
-import { idsMeta, crearEnviador } from "./servidor.js";
+import { idsMeta, crearEnviador, idVisitante, gerarVid } from "./servidor.js";
 import { activarClarity, inyectarScriptClarity } from "./clarity.js";
 import { REGATES } from "./regates.js";
 import { buscarSituacion, vistaPasos } from "./situaciones.js";
@@ -30,7 +30,7 @@ for (const el of $$("[data-precio]")) {
 
 // Pixel (só existe depois de "aceptado")
 let pixel = { activo: false, track() {} };
-let ids = { fbp: null, fbc: null };
+let ids = { fbp: null, fbc: null, vid: null };
 function prepararIdsMeta() {
   ids = idsMeta({
     cookie: document.cookie,
@@ -42,17 +42,22 @@ function prepararIdsMeta() {
   for (const [nombre, valor] of ids.gravar) {
     document.cookie = `${nombre}=${valor}; max-age=7776000; path=/; SameSite=Lax; Secure${dominio}`;
   }
+  const visitante = idVisitante({ cookie: document.cookie, gerar: () => gerarVid() });
+  ids.vid = visitante.vid;
+  if (visitante.gravar) {
+    document.cookie = `rc_vid=${visitante.vid}; max-age=31536000; path=/; SameSite=Lax; Secure${dominio}`;
+  }
 }
 function activarPixel() {
   if (consentimiento.valor === "aceptado") prepararIdsMeta(); // cookies da Meta só com "aceptado"
   pixel = crearPixel({
     id: CONFIG.pixelId,
     consentimiento: consentimiento.valor,
-    inyectarScript: (id) => inyectarScriptFbq(id),
+    inyectarScript: (id) => inyectarScriptFbq(id, window, document, ids.vid ? { external_id: ids.vid } : null),
     enviarServidor: crearEnviador({
       endpoint: CONFIG.eventos,
       fetch: (...a) => fetch(...a),
-      contexto: () => ({ event_source_url: location.href, fbp: ids.fbp, fbc: ids.fbc }),
+      contexto: () => ({ event_source_url: location.href, fbp: ids.fbp, fbc: ids.fbc, vid: ids.vid }),
     }),
   });
   pixel.track("PageView");
@@ -68,9 +73,10 @@ activarMedicion();
 for (const a of $$("[data-checkout]")) {
   const plan = a.dataset.plan;
   const destino = urlCheckout(CONFIG.checkout[plan] ?? "", location.search);
-  a.href = destino;
+  a.href = conMarcaVisita(destino, ids.vid);
   a.addEventListener("click", () => {
     if (destino.startsWith("#")) return; // checkout ainda pendente: fica na oferta
+    a.href = conMarcaVisita(destino, ids.vid); // quem aceitou depois de a página carregar também leva a marca
     pixel.track("InitiateCheckout", { value: CONFIG.precios[plan], currency: "EUR", content_name: plan });
   });
 }

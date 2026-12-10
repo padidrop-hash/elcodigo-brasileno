@@ -29,7 +29,7 @@ function idAleatorio() {
 }
 
 // Snippet padrão do Meta, só chamado por crearPixel depois do consentimento.
-export function inyectarScriptFbq(id, win = window, doc = document) {
+export function inyectarScriptFbq(id, win = window, doc = document, avancado = null) {
   if (!win.fbq) {
     const n = (win.fbq = function () {
       n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
@@ -44,6 +44,7 @@ export function inyectarScriptFbq(id, win = window, doc = document) {
     s.src = "https://connect.facebook.net/en_US/fbevents.js";
     doc.head.appendChild(s);
   }
-  win.fbq("init", id);
+  if (avancado && avancado.external_id) win.fbq("init", id, avancado);
+  else win.fbq("init", id);
   return (...args) => win.fbq(...args);
 }
