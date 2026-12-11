@@ -77,11 +77,11 @@ for (const a of $$("[data-cta]")) a.addEventListener("click", () => { botonOfert
 for (const a of $$("[data-checkout]")) {
   const plan = a.dataset.plan;
   const destino = urlCheckout(CONFIG.checkout[plan] ?? "", location.search);
-  a.href = conBoton(conMarcaVisita(destino, ids.vid), botonOferta);
+  a.href = conBoton(conMarcaVisita(destino, ids.vid), botonOferta, location.search);
   a.addEventListener("click", () => {
     if (destino.startsWith("#")) return; // checkout ainda pendente: fica na oferta
     // quem aceitou depois de a página carregar também leva a marca; o src diz qual botão o trouxe
-    a.href = conBoton(conMarcaVisita(destino, ids.vid), botonOferta);
+    a.href = conBoton(conMarcaVisita(destino, ids.vid), botonOferta, location.search);
     pixel.track("InitiateCheckout", { value: CONFIG.precios[plan], currency: "EUR", content_name: plan });
   });
 }
