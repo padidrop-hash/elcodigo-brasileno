@@ -42,7 +42,22 @@ export function conMarcaVisita(destino, vid) {
   return url.toString();
 }
 
-const FORMATO = new Intl.NumberFormat("es-ES", {
+// Grava no src do checkout o botão que levou o visitante à oferta. A Hotmart mostra o src
+// no relatório de vendas e de abandono, sem depender de cookie nem do Clarity.
+export function conBoton(destino, boton) {
+  let url;
+  try {
+    url = new URL(destino);
+  } catch {
+    return destino;
+  }
+  const nome = typeof boton === "string" && /^[a-z0-9-]{1,40}$/.test(boton) ? boton : "sem-nome";
+  const anterior = url.searchParams.get("src");
+  url.searchParams.set("src", anterior ? `${anterior}.${nome}` : nome);
+  return url.toString();
+}
+
+const FORMATO =new Intl.NumberFormat("es-ES", {
   style: "currency",
   currency: "EUR",
   minimumFractionDigits: 2,

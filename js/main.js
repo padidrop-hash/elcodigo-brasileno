@@ -1,6 +1,6 @@
 // Liga a página: preços, checkout com UTMs, cookies + pixel, vídeos e interações.
 import { CONFIG } from "./config.js";
-import { urlCheckout, formatearPrecio, conMarcaVisita } from "./checkout.js";
+import { urlCheckout, formatearPrecio, conMarcaVisita, conBoton } from "./checkout.js";
 import { crearEstadoConsentimiento } from "./consentimiento.js";
 import { crearPixel, inyectarScriptFbq } from "./pixel.js";
 import { idsMeta, crearEnviador, idVisitante, gerarVid } from "./servidor.js";
@@ -69,14 +69,19 @@ function activarMedicion() {
 }
 activarMedicion();
 
+// Qual botão levou à oferta (só em memória, sem cookie). Quem chega rolando fica como "rolando".
+let botonOferta = "rolando";
+for (const a of $$("[data-cta]")) a.addEventListener("click", () => { botonOferta = a.dataset.cta; });
+
 // Botões de compra
 for (const a of $$("[data-checkout]")) {
   const plan = a.dataset.plan;
   const destino = urlCheckout(CONFIG.checkout[plan] ?? "", location.search);
-  a.href = conMarcaVisita(destino, ids.vid);
+  a.href = conBoton(conMarcaVisita(destino, ids.vid), botonOferta);
   a.addEventListener("click", () => {
     if (destino.startsWith("#")) return; // checkout ainda pendente: fica na oferta
-    a.href = conMarcaVisita(destino, ids.vid); // quem aceitou depois de a página carregar também leva a marca
+    // quem aceitou depois de a página carregar também leva a marca; o src diz qual botão o trouxe
+    a.href = conBoton(conMarcaVisita(destino, ids.vid), botonOferta);
     pixel.track("InitiateCheckout", { value: CONFIG.precios[plan], currency: "EUR", content_name: plan });
   });
 }
