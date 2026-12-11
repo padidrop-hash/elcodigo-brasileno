@@ -44,8 +44,8 @@ export function conMarcaVisita(destino, vid) {
 
 // Grava no src do checkout o botão que levou o visitante à oferta e as UTMs do anúncio.
 // A Hotmart não guarda UTM, mas devolve o src na venda ("Origem") e no webhook; o nosso
-// servidor separa os pedaços. Formato: botao.o-<source>.c-<campaign>.s-<term>.a-<content>
-const PEDACOS_UTM = [["o", "utm_source"], ["c", "utm_campaign"], ["s", "utm_term"], ["a", "utm_content"]];
+// servidor separa os pedaços. Formato: botao.o-<source>.m-<medium>.c-<campaign>.s-<term>.a-<content>
+const PEDACOS_UTM = [["o", "utm_source"], ["m", "utm_medium"], ["c", "utm_campaign"], ["s", "utm_term"], ["a", "utm_content"]];
 const limpar = (v, max) =>
   String(v).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, max).replace(/-+$/, "");
@@ -69,10 +69,10 @@ export function conBoton(destino, boton, busquedaPagina = "") {
     pagina = new URLSearchParams();
   }
   for (const [letra, chave] of PEDACOS_UTM) {
-    const v = limpar(pagina.get(chave) || "", 24);
+    const v = limpar(pagina.get(chave) || "", 36);
     if (v) partes.push(`${letra}-${v}`);
   }
-  url.searchParams.set("src", partes.filter(Boolean).join(".").slice(0, 120).replace(/[.-]+$/, ""));
+  url.searchParams.set("src", partes.filter(Boolean).join(".").slice(0, 160).replace(/[.-]+$/, ""));
   return url.toString();
 }
 
