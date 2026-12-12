@@ -67,6 +67,7 @@ export function buscarSituacion(id) {
 
 // Na página, só o regate grátis mostra todos os passos; os outros mostram o
 // primeiro e avisam em que nível estão os demais (o produto entrega o resto).
+// O vídeo dos não grátis fica borrado (main.js usa `gratis`): a página mostra a situação, o curso entrega o regate.
 export function vistaPasos(situacion) {
   if (situacion.gratis) return { pasos: situacion.pasos, bloqueado: null };
   const nivel = REGATES.find((r) => r.id === situacion.regateId)?.nivel;

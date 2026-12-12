@@ -9,6 +9,7 @@ import { REGATES } from "./regates.js";
 import { buscarSituacion, vistaPasos } from "./situaciones.js";
 import { reproducirSeguro, observarVideos, cambiarVideo } from "./video.js";
 import { iniciarAnimaciones } from "./animaciones.js";
+import { rotuloEnTiempo } from "./rotulos.js";
 
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
 const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
@@ -117,6 +118,22 @@ for (const b of $$(".video__play")) {
   });
 }
 
+// Vídeo A/B do topo: o rótulo acompanha a toma que está passando
+for (const video of $$("video[data-rotulos]")) {
+  const rotulo = $("[data-rotulo]", video.closest(".movil"));
+  if (!rotulo) continue;
+  const corte = Number(video.dataset.rotulos);
+  let actual = "a";
+  video.addEventListener("timeupdate", () => {
+    const toma = rotuloEnTiempo(video.currentTime, corte);
+    if (toma === actual) return;
+    actual = toma;
+    rotulo.dataset.toma = toma;
+    $("[data-rotulo-letra]", rotulo).textContent = toma.toUpperCase();
+    $("[data-rotulo-texto]", rotulo).textContent = rotulo.dataset[toma];
+  });
+}
+
 // Interação 1: situações
 const videoSituacion = $("#video-situacion");
 const nombreSituacion = $("#nombre-situacion");
@@ -132,6 +149,7 @@ export function mostrarSituacion(id) {
   const items = vista.pasos.map((p) => Object.assign(document.createElement("li"), { textContent: p }));
   if (vista.bloqueado) items.push(Object.assign(document.createElement("li"), { className: "pasos__bloqueado", textContent: vista.bloqueado }));
   pasosSituacion.replaceChildren(...items);
+  videoSituacion.closest(".escenario__video").classList.toggle("escenario__video--borroso", !s.gratis);
   cambiarVideo(videoSituacion, `media/regates/${s.regateId}`);
 }
 for (const c of chips) {
