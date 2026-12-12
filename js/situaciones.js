@@ -53,10 +53,10 @@ export const SITUACIONES = [
     regateId: "el-cano",
     gratis: true, // aula grátis: passo a passo completo na página
     pasos: [
-      "Conduce y pisa el balón con la suela de la izquierda. Así lo frenas y miras sus piernas.",
-      "Con la derecha, empújalo hacia el hueco entre sus piernas.",
-      "El balón pasa entre sus piernas.",
-      "Tú lo rodeas por el otro lado y vas a buscar el balón.",
+      "De frente a él, gira la cintura y cruza la izquierda por delante del balón.",
+      "Apoya la derecha y, con su lateral, deja el balón preparado.",
+      "Con el lateral de la izquierda, tócalo entre sus piernas.",
+      "Gira la cintura y acelera por el otro lado a buscarlo.",
     ],
   },
 ];
