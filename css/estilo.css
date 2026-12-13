@@ -759,3 +759,15 @@ a { color: inherit; }
   .dolor > * { grid-column: 1; }
   .dolor > .dolor__video { grid-column: 2; grid-row: 1 / span 5; align-self: center; margin-top: 0; width: 100%; }
 }
+
+/* Back redirect (js/salida.js) */
+.salida { width: min(440px, calc(100% - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 18px; background: var(--fondo-2); color: var(--crema); box-shadow: 0 24px 60px rgba(0, 0, 0, .55); }
+.salida::backdrop { background: rgba(5, 8, 7, .78); }
+.salida__caja { display: grid; gap: 14px; padding: 26px 22px 20px; }
+.salida__caja[hidden] { display: none; }
+.salida h2 { margin: 0; font-size: clamp(1.7rem, 7vw, 2.2rem); line-height: 1; }
+.salida p { margin: 0; }
+.salida .antetitulo { margin: 0; }
+.salida__precio { font-weight: 600; color: var(--crema-suave); }
+.salida__precio span { font: 800 1.35rem/1 var(--titulo); color: var(--lima); letter-spacing: .02em; }
+.salida__salir { justify-self: center; padding: 6px 4px; color: var(--crema-suave); font-size: .95rem; }

@@ -488,6 +488,25 @@
   <a class="boton boton--mini" data-cta="barra-fixa" href="#oferta">Empezar</a>
 </div>
 
+<!-- Back redirect (js/salida.js): aparece na 1ª vez que a pessoa aperta "voltar"; a 2ª volta sai. -->
+<dialog class="salida" id="salida" aria-labelledby="salida-titulo-antes">
+  <div class="salida__caja" data-salida-variante="antes" hidden>
+    <p class="antetitulo">Antes de irte</p>
+    <h2 id="salida-titulo-antes">Mira una lección entera, <span class="naranja">gratis.</span></h2>
+    <p>El caño, paso a paso, en menos de un minuto. Sin registro.</p>
+    <a class="boton boton--grande boton--bloque" data-salida-cerrar data-cta="salida-antes" href="#camara-lenta">Ver la lección gratis</a>
+    <button type="button" class="enlace salida__salir" data-salida-salir>No, gracias. Salir</button>
+  </div>
+  <div class="salida__caja" data-salida-variante="precio" hidden>
+    <p class="antetitulo">Antes de irte</p>
+    <h2 id="salida-titulo-precio">¿Te frena el precio? <span class="naranja">Llévate solo los regates.</span></h2>
+    <p>El método de los 3 detalles y los 20 regates en vídeo, con velocidad real, cámara lenta, paso a paso y ejercicio. Sin los 4 extras en PDF.</p>
+    <p class="salida__precio"><span data-precio="salida">14,97 €</span> · IVA incluido · pago único · reembolso en 7 días</p>
+    <a class="boton boton--grande boton--bloque" data-checkout data-plan="salida" data-cta="salida-precio" href="#oferta">Quiero los 20 regates</a>
+    <button type="button" class="enlace salida__salir" data-salida-salir>No, gracias. Salir</button>
+  </div>
+</dialog>
+
 <div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
   <p>Usamos cookies propias para recordar tu elección y, solo si aceptas, cookies de Meta para medir nuestros anuncios. <a href="legal/cookies.html">Más información</a>.</p>
   <div class="cookies__botones">

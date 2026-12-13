@@ -6,8 +6,10 @@ export const CONFIG = {
   checkout: {
     completo: "https://pay.hotmart.com/F108816970R?checkoutMode=10",
     basico: "https://pay.hotmart.com/F108816970R?off=irbda302&checkoutMode=10",
+    // Só no back redirect (js/salida.js), para quem viu o preço e foi embora: oferta te5bxm55, turma Básico.
+    salida: "https://pay.hotmart.com/F108816970R?off=te5bxm55&checkoutMode=10",
   },
-  precios: { completo: 27.97, basico: 19.97 },
+  precios: { completo: 27.97, basico: 19.97, salida: 14.97 },
   pixelId: "966572166389489",
   // Servidor de eventos na VPS (API de Conversões). Vazio = só o pixel do navegador.
   eventos: "https://eventos.vbuenos.com/e",
