@@ -30,6 +30,12 @@ for (const el of $$("[data-precio]")) {
   if (plan in CONFIG.precios) el.textContent = formatearPrecio(CONFIG.precios[plan]);
 }
 
+// Preço âncora riscado (5× o preço do plano, pedido do dono 13/12/2026)
+for (const el of $$("[data-precio-ancora]")) {
+  const plan = el.dataset.precioAncora;
+  if (plan in CONFIG.precios) el.querySelector("s").textContent = formatearPrecio(CONFIG.precios[plan] * 5);
+}
+
 // Pixel (só existe depois de "aceptado")
 let pixel = { activo: false, track() {} };
 let ids = { fbp: null, fbc: null, vid: null };
